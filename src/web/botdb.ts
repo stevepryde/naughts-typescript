@@ -21,8 +21,8 @@ router.post("/add", async function(req, res) {
     recipe: Joi.string().min(1).max(50000).required(),
   });
 
-  const result = Joi.validate(req.body, schema, {allowUnknown: true});
-  if (result.error !== null) {
+  const result = schema.validate(req.body, { allowUnknown: true });
+  if (result.error) {
     res.status(400).json({ code: "INVALID_PARAMS" });
     return;
   }
@@ -44,8 +44,8 @@ router.get("/top/:name", async function(req, res) {
       .required()
   });
 
-  const result = Joi.validate(req.params, schema);
-  if (result.error !== null) {
+  const result = schema.validate(req.params);
+  if (result.error) {
     res.status(400).json({ code: "INVALID_PARAMS" });
     return;
   }
@@ -70,8 +70,8 @@ router.get("/bot/:botid", async function(req, res) {
       .required()
   });
 
-  const result = Joi.validate(req.params, schema);
-  if (result.error !== null) {
+  const result = schema.validate(req.params);
+  if (result.error) {
     res.status(400).json({ code: "INVALID_PARAMS" });
     return;
   }

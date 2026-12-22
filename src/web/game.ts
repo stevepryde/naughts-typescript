@@ -8,15 +8,15 @@ const router = express.Router();
 router.post("/start", async function(req, res) {
   const schema = Joi.object().keys({
     game: Joi.string()
-      .valid(supportedGames)
+      .valid(...supportedGames)
       .required(),
     botname: Joi.string()
-      .valid(supportedBots)
+      .valid(...supportedBots)
       .required()
   });
 
-  const result = Joi.validate(req.body, schema);
-  if (result.error !== null) {
+  const result = schema.validate(req.body);
+  if (result.error) {
     console.error(result.error);
     res.status(400).json({ code: "INVALID_PARAMS" });
     return;
@@ -38,10 +38,10 @@ router.post("/start", async function(req, res) {
 router.post("/process", async function(req, res) {
   const schema = Joi.object().keys({
     game: Joi.string()
-      .valid(supportedGames)
+      .valid(...supportedGames)
       .required(),
     botname: Joi.string()
-      .valid(supportedBots)
+      .valid(...supportedBots)
       .required(),
     gamestate: Joi.string()
       .min(0)
@@ -50,8 +50,8 @@ router.post("/process", async function(req, res) {
     move: Joi.number().required()
   });
 
-  const result = Joi.validate(req.body, schema);
-  if (result.error !== null) {
+  const result = schema.validate(req.body);
+  if (result.error) {
     res.status(400).json({ code: "INVALID_PARAMS" });
     return;
   }
