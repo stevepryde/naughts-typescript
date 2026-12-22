@@ -1,7 +1,7 @@
 import fs = require("fs");
 import path = require("path");
-import uuidv4 = require("uuid/v4");
 import argparse = require("argparse");
+import { uuidv4 } from "./uuid";
 
 const LOGBASEPATH = "logs";
 const DATABASEPATH = "data";

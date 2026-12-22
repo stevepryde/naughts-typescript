@@ -1,5 +1,5 @@
 import winston from "winston";
-import uuidv4 from "uuid/v4";
+import { uuidv4 } from "./uuid";
 
 const TRACE = false;
 
